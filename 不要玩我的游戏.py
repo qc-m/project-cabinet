@@ -80,20 +80,20 @@ def game_1():
             exit(0)
 def game_2():
     print(f"不是，你怎么又打开这个游戏了！！！！说了关掉这个游戏，然后删除这个程序，最后把什么{savePath}也删掉！！！")
-    time.sleep(3)
+    time.sleep(30)
     print("不是你怎么还在？？？？？？？？？快关游戏！！！")
-    time.sleep(1)
+    time.sleep(10)
     print("666再陪你玩会儿吧。这关规则变了，输入b才能过关，过关了赶紧把游戏删了！！！永远别再打开")
     player_input=input()
     if player_input=="b":
-        print("哈哈被我骗了吧")
+        print("过关")
         exit(0)
     if player_input == "a":
         print("说了输入b！！")
         save(level = 2)
         exit(0)
 def game_3():
-    if not os.path.exists("config.cfg"):
+    if not os.path.exists("config.cfg"):###文件不存在，假提醒用户创建文件
         print("游戏缺少必备的config.cfg，请检查游戏是否安装完成！！！")
         exit(0)
     else:
@@ -101,7 +101,7 @@ def game_3():
         save(level = 3)
         exit(0)
 def game_4():
-    print("我知道我一遍一遍增加你的逆反心理，反而会导致你想继续玩下去，所以，我决定，我——直接退出，恭喜过关")
+    print("我知道我一遍一遍增加你的逆反心理，反而会导致你想继续玩下去，所以，我决定，我——————直接退出，恭喜过关")
     print("作者附身系统：章节1：初入江湖通关！")
     save(level = 4)
     exit(0)
@@ -141,7 +141,8 @@ def game_7():
     print("再也不见")
     pyautogui.hotkey('alt', 'f4')
     time.sleep(0.3)
-    pyautogui.hotkey('enter')
+    pyautogui.hotkey('enter')##关闭命令行窗口，阻止用户过关
+    time.sleep(0.5)
     save(level=7)
     
     exit(0)
@@ -150,7 +151,7 @@ def game_8():
     
     def pyautoguiPress():
         time.sleep(0.3)
-        pyautogui.press('b')
+        pyautogui.press('b')##帮助用户输入b
         pyautogui.hotkey('enter')
         pyautogui.hotkey('enter')#两次回车，防止用户开中文输入法逃过一劫
     pyautoguiPressTh=threading.Thread(target=pyautoguiPress)
@@ -184,7 +185,7 @@ def game_9():
     
     button1=tk.Button(root,text="提交",command=check)
     button1.pack()
-    root.geometry("10x20")
+    root.geometry("10x20")##隐藏提交按钮
     root.mainloop()
 def game_10():
     root=tk.Tk()
