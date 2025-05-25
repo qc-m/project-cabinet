@@ -121,4 +121,5 @@ def main():
     with mouse.Listener(on_move=on_move) as listener:
         printInf("守护模式开始！如果希望结束控屏请将鼠标放在右上角6s，如果希望挂起极域请将鼠标放在左上角6s")
         listener.join()
-main()
+if __name__ == "__main__":
+    main()
